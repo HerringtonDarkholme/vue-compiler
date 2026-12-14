@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797132946785,
+  "lastUpdate": 1797217940490,
   "repoUrl": "https://github.com/HerringtonDarkholme/vue-compiler",
   "entries": {
     "Benchmark @vue canonical compiler": [
@@ -494933,6 +494933,98 @@ window.BENCHMARK_DATA = {
             "name": "compile/VIf",
             "value": 4451,
             "range": "± 15",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "HerringtonDarkholme",
+            "username": "HerringtonDarkholme"
+          },
+          "committer": {
+            "name": "HerringtonDarkholme",
+            "username": "HerringtonDarkholme"
+          },
+          "id": "457575dd007a1b54014d7ce538b4d1f332ee7329",
+          "message": "chore(deps): update dependency prettier to v3.10.2",
+          "timestamp": "2026-11-26T03:18:09Z",
+          "url": "https://github.com/HerringtonDarkholme/vue-compiler/pull/1015/commits/457575dd007a1b54014d7ce538b4d1f332ee7329"
+        },
+        "date": 1797217910632,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "compile/Attribute",
+            "value": 2252,
+            "range": "± 88",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/Counter",
+            "value": 1474,
+            "range": "± 16",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/ElTable",
+            "value": 67937,
+            "range": "± 1353",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/ElasticHeader",
+            "value": 14018,
+            "range": "± 1116",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/GithubCommit",
+            "value": 12692,
+            "range": "± 579",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/ModalComponent",
+            "value": 8153,
+            "range": "± 139",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/TodoApp",
+            "value": 31767,
+            "range": "± 345",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/TreeView",
+            "value": 7463,
+            "range": "± 67",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/TwoWayBinding",
+            "value": 2474,
+            "range": "± 60",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/UserInput",
+            "value": 2550,
+            "range": "± 99",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/VFor",
+            "value": 2469,
+            "range": "± 359",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/VIf",
+            "value": 3838,
+            "range": "± 145",
             "unit": "ns/iter"
           }
         ]

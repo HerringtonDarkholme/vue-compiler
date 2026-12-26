@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797625703771,
+  "lastUpdate": 1798299275674,
   "repoUrl": "https://github.com/HerringtonDarkholme/vue-compiler",
   "entries": {
     "Benchmark @vue canonical compiler": [
@@ -495393,6 +495393,102 @@ window.BENCHMARK_DATA = {
             "name": "compile/VIf",
             "value": 6745,
             "range": "± 62",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "160561672+lwz23@users.noreply.github.com",
+            "name": "LiaoWenZhao",
+            "username": "lwz23"
+          },
+          "committer": {
+            "email": "2883231+HerringtonDarkholme@users.noreply.github.com",
+            "name": "Herrington Darkholme",
+            "username": "HerringtonDarkholme"
+          },
+          "distinct": true,
+          "id": "046e821ac97d3e752fa7426b4b87f9dcfbaf7340",
+          "message": "Fix aliasing UB in `Lazy` on re-entrant deref\n\nWrap std::cell::LazyCell, so a re-entrant deref panics. Fixes #1019.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T10:28:20-05:00",
+          "tree_id": "dc59aa830a3784db687edd59116a7cd070f34865",
+          "url": "https://github.com/HerringtonDarkholme/vue-compiler/commit/046e821ac97d3e752fa7426b4b87f9dcfbaf7340"
+        },
+        "date": 1798299216242,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "compile/Attribute",
+            "value": 3496,
+            "range": "± 76",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/Counter",
+            "value": 2279,
+            "range": "± 15",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/ElTable",
+            "value": 103578,
+            "range": "± 869",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/ElasticHeader",
+            "value": 21556,
+            "range": "± 1061",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/GithubCommit",
+            "value": 20681,
+            "range": "± 248",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/ModalComponent",
+            "value": 13184,
+            "range": "± 64",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/TodoApp",
+            "value": 50552,
+            "range": "± 179",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/TreeView",
+            "value": 12245,
+            "range": "± 50",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/TwoWayBinding",
+            "value": 3953,
+            "range": "± 28",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/UserInput",
+            "value": 3988,
+            "range": "± 42",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/VFor",
+            "value": 3935,
+            "range": "± 20",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compile/VIf",
+            "value": 6106,
+            "range": "± 633",
             "unit": "ns/iter"
           }
         ]

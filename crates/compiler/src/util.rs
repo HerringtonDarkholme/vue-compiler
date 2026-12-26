@@ -7,7 +7,7 @@ use super::{
 };
 use std::{
     borrow::{Borrow, BorrowMut},
-    cell::UnsafeCell,
+    cell::LazyCell,
     marker::PhantomData,
     ops::Deref,
 };
@@ -432,10 +432,10 @@ where
     PropFinder::new(elem, pat)
 }
 
-// since std::lazy::Lazy is not stable
 // it is not thread safe, not Sync.
 // it is Send if F and T is Send
-pub struct Lazy<T, F = fn() -> T>(UnsafeCell<Result<T, Option<F>>>)
+// A re-entrant deref from inside the initializer panics (see LazyCell) instead of aliasing.
+pub struct Lazy<T, F = fn() -> T>(LazyCell<T, F>)
 where
     F: FnOnce() -> T;
 
@@ -444,7 +444,7 @@ where
     F: FnOnce() -> T,
 {
     pub fn new(f: F) -> Self {
-        Self(UnsafeCell::new(Err(Some(f))))
+        Self(LazyCell::new(f))
     }
 }
 
@@ -454,16 +454,7 @@ where
 {
     type Target = T;
     fn deref(&self) -> &Self::Target {
-        let m = unsafe { &mut *self.0.get() };
-        let f = match m {
-            Ok(t) => return t,
-            Err(f) => f,
-        };
-        *m = Ok(f.take().unwrap()());
-        match m {
-            Ok(t) => t,
-            _ => panic!("unwrap Ok"),
-        }
+        LazyCell::force(&self.0)
     }
 }
 
@@ -551,5 +542,28 @@ mod test {
         assert_eq!(*l, 5050);
         assert_eq!(*l, 5050);
         assert_eq!(test, 1);
+    }
+
+    #[test]
+    fn lazy_reentrant_init_panics_instead_of_ub() {
+        struct Holder {
+            lazy: Lazy<i32, Box<dyn FnOnce() -> i32>>,
+        }
+        let holder = std::rc::Rc::new_cyclic(|weak: &std::rc::Weak<Holder>| {
+            let weak = weak.clone();
+            Holder {
+                lazy: Lazy::new(Box::new(move || {
+                    // Deref the same Lazy while its initializer is still running.
+                    let reentered = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                        let holder = weak.upgrade().expect("holder is alive");
+                        *holder.lazy
+                    }));
+                    assert!(reentered.is_err(), "re-entrant deref must panic");
+                    7
+                })),
+            }
+        });
+        assert_eq!(*holder.lazy, 7);
+        assert_eq!(*holder.lazy, 7);
     }
 }
